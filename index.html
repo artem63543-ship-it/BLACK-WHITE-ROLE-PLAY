@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACK WHITE ROLEPLAY</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#080b12,#202a3b,#080b12);
+ color:white;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px
+}
+.panel{
+ width:100%;max-width:420px;
+ background:#111827;border:1px solid #39465b;
+ border-radius:20px;padding:28px;
+ box-shadow:0 15px 50px #0009
+}
+.logo{text-align:center;font-size:30px;font-weight:bold}
+.logo span{color:#8baaff}
+.sub{text-align:center;color:#9ca9bd;margin:12px 0 25px}
+h2{text-align:center}
+input,select,button{
+ width:100%;padding:14px;margin:9px 0;
+ border-radius:9px;border:1px solid #39465b;
+ background:#202b3d;color:white;font-size:16px
+}
+button{
+ background:#4169e1;border:0;
+ font-weight:bold;cursor:pointer
+}
+button:hover{background:#3154c5}
+.small{text-align:center;color:#9ca9bd;font-size:13px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="panel">
+ <div class="logo">BLACK <span>WHITE</span></div>
+ <div class="sub">ROLEPLAY • НОВАЯ ИГРОВАЯ ВСЕЛЕННАЯ</div>
+
+ <section id="login">
+  <h2>Авторизация</h2>
+  <input id="loginName" placeholder="Ваш логин">
+  <input id="loginPass" type="password" placeholder="Ваш пароль">
+  <button onclick="showRegister()">Регистрация</button>
+  <button onclick="demoLogin()">Войти</button>
+ </section>
+
+ <section id="register" class="hidden">
+  <h2>Создание аккаунта</h2>
+  <input id="regName" placeholder="Придумайте логин">
+  <input id="regPass" type="password" placeholder="Придумайте пароль">
+  <button onclick="demoRegister()">Создать аккаунт</button>
+  <button onclick="showLogin()">Назад</button>
+ </section>
+
+ <section id="servers" class="hidden">
+  <h2>Выбор сервера</h2>
+  <select id="server">
+   <option value="01">Сервер 01</option>
+   <option value="02">Сервер 02</option>
+   <option value="03">Сервер 03</option>
+  </select>
+  <button onclick="enterGame()">Продолжить</button>
+ </section>
+
+ <section id="game" class="hidden">
+  <h2>BLACK WHITE ROLEPLAY</h2>
+  <p class="small">Добро пожаловать в игровой мир!</p>
+  <p id="chosenServer"></p>
+ </section>
+ <p class="small">BLACK WHITE ROLEPLAY © 2026</p>
+</div>
+
+<script>
+function showRegister(){
+ login.classList.add("hidden");
+ register.classList.remove("hidden");
+}
+function showLogin(){
+ register.classList.add("hidden");
+ login.classList.remove("hidden");
+}
+function demoRegister(){
+ if(!regName.value.trim()||!regPass.value){
+  alert("Заполните все поля");
+  return;
+ }
+ alert("Демонстрация: следующий этап — подключение базы данных");
+ showLogin();
+}
+function demoLogin(){
+ if(!loginName.value.trim()||!loginPass.value){
+  alert("Введите логин и пароль");
+  return;
+ }
+ alert("Пока это демонстрационный вход. Настоящую авторизацию подключим через Supabase.");
+ login.classList.add("hidden");
+ servers.classList.remove("hidden");
+}
+function enterGame(){
+ servers.classList.add("hidden");
+ game.classList.remove("hidden");
+ chosenServer.textContent="Выбран сервер: "+server.value;
+}
+</script>
+</body>
+</html>
