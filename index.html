@@ -4,111 +4,412 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLACK WHITE ROLEPLAY</title>
+<title>BLACK-WHITE ROLE PLAY</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#080b12,#202a3b,#080b12);
- color:white;min-height:100vh;
- display:flex;align-items:center;justify-content:center;
- padding:20px
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-.panel{
- width:100%;max-width:420px;
- background:#111827;border:1px solid #39465b;
- border-radius:20px;padding:28px;
- box-shadow:0 15px 50px #0009
+
+body {
+    background: #080808;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
-.logo{text-align:center;font-size:30px;font-weight:bold}
-.logo span{color:#8baaff}
-.sub{text-align:center;color:#9ca9bd;margin:12px 0 25px}
-h2{text-align:center}
-input,select,button{
- width:100%;padding:14px;margin:9px 0;
- border-radius:9px;border:1px solid #39465b;
- background:#202b3d;color:white;font-size:16px
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: #151515;
+    border: 1px solid #444;
+    border-radius: 18px;
+    padding: 30px 24px;
+    box-shadow: 0 0 30px #000;
 }
-button{
- background:#4169e1;border:0;
- font-weight:bold;cursor:pointer
+
+.logo {
+    text-align: center;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
 }
-button:hover{background:#3154c5}
-.small{text-align:center;color:#9ca9bd;font-size:13px}
-.hidden{display:none}
+
+.subtitle {
+    text-align: center;
+    color: #999;
+    margin-bottom: 28px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 14px;
+    background: #080808;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: white;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #ccc;
+}
+
+.secondary {
+    background: #252525;
+    color: white;
+    border: 1px solid #555;
+    margin-top: 12px;
+}
+
+.secondary:hover {
+    background: #333;
+}
+
+.switch {
+    text-align: center;
+    color: #aaa;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.switch span {
+    color: white;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    text-align: center;
+    color: #ff7777;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.message.success {
+    color: #80e080;
+}
+
+.server-info {
+    color: #aaa;
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.footer {
+    text-align: center;
+    color: #666;
+    margin-top: 25px;
+    font-size: 12px;
+}
 </style>
 </head>
+
 <body>
-<div class="panel">
- <div class="logo">BLACK <span>WHITE</span></div>
- <div class="sub">ROLEPLAY • НОВАЯ ИГРОВАЯ ВСЕЛЕННАЯ</div>
 
- <section id="login">
-  <h2>Авторизация</h2>
-  <input id="loginName" placeholder="Ваш логин">
-  <input id="loginPass" type="password" placeholder="Ваш пароль">
-  <button onclick="showRegister()">Регистрация</button>
-  <button onclick="demoLogin()">Войти</button>
- </section>
+<div class="container">
 
- <section id="register" class="hidden">
-  <h2>Создание аккаунта</h2>
-  <input id="regName" placeholder="Придумайте логин">
-  <input id="regPass" type="password" placeholder="Придумайте пароль">
-  <button onclick="demoRegister()">Создать аккаунт</button>
-  <button onclick="showLogin()">Назад</button>
- </section>
+    <div class="logo">BLACK-WHITE</div>
+    <div class="subtitle">ROLE PLAY</div>
 
- <section id="servers" class="hidden">
-  <h2>Выбор сервера</h2>
-  <select id="server">
-   <option value="01">Сервер 01</option>
-   <option value="02">Сервер 02</option>
-   <option value="03">Сервер 03</option>
-  </select>
-  <button onclick="enterGame()">Продолжить</button>
- </section>
+    <!-- РЕГИСТРАЦИЯ -->
+    <div id="register">
 
- <section id="game" class="hidden">
-  <h2>BLACK WHITE ROLEPLAY</h2>
-  <p class="small">Добро пожаловать в игровой мир!</p>
-  <p id="chosenServer"></p>
- </section>
- <p class="small">BLACK WHITE ROLEPLAY © 2026</p>
+        <h2>Регистрация</h2>
+
+        <div id="regMessage" class="message"></div>
+
+        <input id="regName"
+        type="text"
+        placeholder="Придумайте логин"
+        maxlength="20"
+        autocomplete="username">
+
+        <input id="regPass"
+        type="password"
+        placeholder="Придумайте пароль"
+        maxlength="50"
+        autocomplete="new-password">
+
+        <input id="regPass2"
+        type="password"
+        placeholder="Повторите пароль"
+        maxlength="50"
+        autocomplete="new-password">
+
+        <button onclick="demoRegister()">
+            СОЗДАТЬ АККАУНТ
+        </button>
+
+        <div class="switch">
+            Уже есть аккаунт?
+            <span onclick="showLogin()">Войти</span>
+        </div>
+
+    </div>
+
+    <!-- ВХОД -->
+    <div id="login" class="hidden">
+
+        <h2>Вход в аккаунт</h2>
+
+        <div id="loginMessage" class="message"></div>
+
+        <input id="loginName"
+        type="text"
+        placeholder="Ваш логин"
+        autocomplete="username">
+
+        <input id="loginPass"
+        type="password"
+        placeholder="Ваш пароль"
+        autocomplete="current-password">
+
+        <button onclick="demoLogin()">
+            ВОЙТИ
+        </button>
+
+        <div class="switch">
+            Нет аккаунта?
+            <span onclick="showRegister()">Регистрация</span>
+        </div>
+
+    </div>
+
+    <!-- ВЫБОР СЕРВЕРА -->
+    <div id="servers" class="hidden">
+
+        <h2>Выбор сервера</h2>
+
+        <div class="server-info">
+            Выберите сервер для продолжения
+        </div>
+
+        <select id="server">
+            <option value="Black">Black Server</option>
+            <option value="White">White Server</option>
+            <option value="Classic">Classic Server</option>
+        </select>
+
+        <button onclick="enterGame()">
+            ВОЙТИ НА СЕРВЕР
+        </button>
+
+        <button class="secondary" onclick="logout()">
+            ВЫЙТИ ИЗ АККАУНТА
+        </button>
+
+    </div>
+
+    <!-- ИГРА -->
+    <div id="game" class="hidden">
+
+        <h2>Добро пожаловать!</h2>
+
+        <div class="server-info" id="chosenServer"></div>
+
+        <div class="server-info" id="playerName"></div>
+
+        <button onclick="logout()">
+            ВЕРНУТЬСЯ
+        </button>
+
+    </div>
+
+    <div class="footer">
+        BLACK-WHITE ROLE PLAY © 2026
+    </div>
+
 </div>
 
 <script>
-function showRegister(){
- login.classList.add("hidden");
- register.classList.remove("hidden");
+
+let accounts = [];
+
+let currentUser = null;
+
+function hideAll() {
+    document.getElementById("register").classList.add("hidden");
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("servers").classList.add("hidden");
+    document.getElementById("game").classList.add("hidden");
 }
-function showLogin(){
- register.classList.add("hidden");
- login.classList.remove("hidden");
+
+function showRegister() {
+    hideAll();
+    document.getElementById("register").classList.remove("hidden");
+    clearMessages();
 }
-function demoRegister(){
- if(!regName.value.trim()||!regPass.value){
-  alert("Заполните все поля");
-  return;
- }
- alert("Демонстрация: следующий этап — подключение базы данных");
- showLogin();
+
+function showLogin() {
+    hideAll();
+    document.getElementById("login").classList.remove("hidden");
+    clearMessages();
 }
-function demoLogin(){
- if(!loginName.value.trim()||!loginPass.value){
-  alert("Введите логин и пароль");
-  return;
- }
- alert("Пока это демонстрационный вход. Настоящую авторизацию подключим через Supabase.");
- login.classList.add("hidden");
- servers.classList.remove("hidden");
+
+function clearMessages() {
+    document.getElementById("regMessage").textContent = "";
+    document.getElementById("loginMessage").textContent = "";
+
+    document.getElementById("regMessage").className = "message";
+    document.getElementById("loginMessage").className = "message";
 }
-function enterGame(){
- servers.classList.add("hidden");
- game.classList.remove("hidden");
- chosenServer.textContent="Выбран сервер: "+server.value;
+
+function demoRegister() {
+
+    const name = document.getElementById("regName").value.trim();
+    const pass = document.getElementById("regPass").value;
+    const pass2 = document.getElementById("regPass2").value;
+
+    const message = document.getElementById("regMessage");
+
+    message.className = "message";
+
+    if (!name || !pass || !pass2) {
+        message.textContent = "Заполните все поля";
+        return;
+    }
+
+    if (name.length < 3) {
+        message.textContent = "Логин должен содержать минимум 3 символа";
+        return;
+    }
+
+    if (pass.length < 4) {
+        message.textContent = "Пароль должен содержать минимум 4 символа";
+        return;
+    }
+
+    if (pass !== pass2) {
+        message.textContent = "Пароли не совпадают";
+        return;
+    }
+
+    const exists = accounts.some(
+        account => account.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (exists) {
+        message.textContent = "Такой аккаунт уже существует";
+        return;
+    }
+
+    accounts.push({
+        name: name,
+        pass: pass
+    });
+
+    message.className = "message success";
+    message.textContent = "Аккаунт создан! Теперь войдите.";
+
+    document.getElementById("loginName").value = name;
+    document.getElementById("loginPass").value = "";
+
+    setTimeout(showLogin, 1000);
 }
+
+function demoLogin() {
+
+    const name = document.getElementById("loginName").value.trim();
+    const pass = document.getElementById("loginPass").value;
+
+    const message = document.getElementById("loginMessage");
+
+    message.className = "message";
+
+    if (!name || !pass) {
+        message.textContent = "Введите логин и пароль";
+        return;
+    }
+
+    const account = accounts.find(
+        account =>
+            account.name.toLowerCase() === name.toLowerCase() &&
+            account.pass === pass
+    );
+
+    if (!account) {
+        message.textContent = "Неверный логин или пароль";
+        return;
+    }
+
+    currentUser = account.name;
+
+    message.className = "message success";
+    message.textContent = "Вход выполнен!";
+
+    setTimeout(() => {
+        hideAll();
+        document.getElementById("servers").classList.remove("hidden");
+    }, 500);
+}
+
+function enterGame() {
+
+    if (!currentUser) {
+        showLogin();
+        return;
+    }
+
+    const server = document.getElementById("server").value;
+
+    hideAll();
+
+    document.getElementById("game").classList.remove("hidden");
+
+    document.getElementById("chosenServer").textContent =
+        "Выбран сервер: " + server;
+
+    document.getElementById("playerName").textContent =
+        "Игрок: " + currentUser;
+}
+
+function logout() {
+
+    currentUser = null;
+
+    document.getElementById("loginPass").value = "";
+
+    showLogin();
+}
+
 </script>
+
 </body>
 </html>
